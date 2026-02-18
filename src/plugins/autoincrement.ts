@@ -1,6 +1,7 @@
 import { Schema, Connection, Model } from 'mongoose';
 
 import { AppErrorName } from '../common/constants/errors';
+import { AppException } from '@/common/exceptions';
 
 type Options = {
   model: string;
@@ -14,7 +15,7 @@ export function autoIncrementPlugin(schema: Schema, options: Options) {
   } = options;
 
   if (!model || !field) {
-    throw new Error(AppErrorName.INVALID_OPTIONS);
+    throw new AppException(AppErrorName.INVALID_OPTIONS);
   }
 
   schema.pre('save', async function assignAutoIncrementId() {
@@ -24,7 +25,7 @@ export function autoIncrementPlugin(schema: Schema, options: Options) {
 
     const { db } = connection;
 
-    if (!db) throw new Error(AppErrorName.DATABASE_NOT_READY);
+    if (!db) throw new AppException(AppErrorName.DATABASE_NOT_READY);
 
     const result = await db.collection('identitycounters').findOneAndUpdate(
       { model, field },
@@ -32,7 +33,7 @@ export function autoIncrementPlugin(schema: Schema, options: Options) {
       { upsert: true, returnDocument: 'after' },
     );
 
-    if (!result) throw new Error(AppErrorName.AUTOINCREMENT_FAILED);
+    if (!result) throw new AppException(AppErrorName.AUTOINCREMENT_FAILED);
 
     this[field] = result.count;
   });
