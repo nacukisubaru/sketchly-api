@@ -1,8 +1,8 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
-import { CANVAS_OBJECT_TYPES, CanvasObjectType } from '../../constants/common';
+import { CANVAS_OBJECT_TYPES, CanvasObjectType } from '../../common/constants/common';
 
-import { ObjectStyle, ObjectStyleSchema } from './object-style.schema';
+import { ObjectStyle, ObjectStyleSchema } from './canvas-object-style.schema';
 
 export type { CanvasObjectType };
 
@@ -14,26 +14,23 @@ export class CanvasObject {
   @Prop({ required: true, enum: CANVAS_OBJECT_TYPES })
     type: CanvasObjectType;
 
-  @Prop({ default: 0 })
+  @Prop({ required: true, default: 0 })
     x: number;
 
-  @Prop({ default: 0 })
+  @Prop({ required: true, default: 0 })
     y: number;
 
-  @Prop({ default: 0 })
+  @Prop({ required: true, default: 0 })
     width: number;
 
-  @Prop({ default: 0 })
+  @Prop({ required: true, default: 0 })
     height: number;
 
-  @Prop({ default: 0 })
+  @Prop({ required: true, default: 0 })
     rotation: number;
 
-  @Prop({ default: 1 })
+  @Prop({ required: true, default: 0 })
     opacity: number;
-
-  @Prop({ default: 0 })
-    zIndex: number;
 
   @Prop()
     path?: string;

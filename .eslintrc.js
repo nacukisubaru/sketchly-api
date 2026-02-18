@@ -23,6 +23,7 @@ module.exports = {
     '@typescript-eslint/indent': ['error', 2],
     'max-len': ['error', { code: 120, ignoreUrls: true, ignoreStrings: true }],
     'no-console': ['warn', { allow: ['warn', 'error'] }],
+    'new-cap': 'off',
   },
   overrides: [
     {

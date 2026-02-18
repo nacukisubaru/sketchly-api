@@ -1,13 +1,13 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 import { HydratedDocument } from 'mongoose';
 
-import { Layer, LayerSchema } from './layer.schema';
+import { Layer, LayerSchema } from './canvas-layer.schema';
 
 export type CanvasDocument = HydratedDocument<Canvas>;
 
 @Schema({ timestamps: true, collection: 'canvases' })
 export class Canvas {
-  @Prop({ required: true, unique: true })
+  @Prop({ unique: true })
     id: number;
 
   @Prop({ required: true, default: 'Canvas' })
@@ -16,10 +16,10 @@ export class Canvas {
   @Prop({ required: true, default: 1080 })
     width: number;
 
-  @Prop({ required: true, default: 1080 })
+  @Prop({ required: true, default: 1920 })
     height: number;
 
-  @Prop({ type: [LayerSchema], default: [] })
+  @Prop({ required: true, type: [LayerSchema], default: [] })
     layers: Layer[];
 }
 

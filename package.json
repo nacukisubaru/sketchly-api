@@ -6,7 +6,6 @@
     "build": "nest build",
     "lint": "eslint \"{src,scripts}/**/*.ts\"",
     "lint:fix": "eslint \"{src,scripts}/**/*.ts\" --fix",
-    "seed": "ts-node scripts/seed.ts",
     "start": "nest start",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",

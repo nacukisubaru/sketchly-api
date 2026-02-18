@@ -13,10 +13,10 @@ export class Layer {
   @Prop({ default: 0 })
     order: number;
 
-  @Prop({ default: false })
+  @Prop({ type: Boolean, default: false })
     isHidden: boolean;
 
-  @Prop({ default: false })
+  @Prop({ type: Boolean, default: false })
     isLocked: boolean;
 
   @Prop({ type: [CanvasObjectSchema], default: [] })

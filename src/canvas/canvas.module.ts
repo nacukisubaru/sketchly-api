@@ -3,8 +3,9 @@ import { MongooseModule } from '@nestjs/mongoose';
 
 import { autoIncrementPlugin } from '../plugins/autoincrement';
 
-import { CanvasesController } from './canvases.controller';
-import { CanvasesService } from './canvases.service';
+import { CanvasController } from './canvas.controller';
+import { CanvasService } from './canvas.service';
+
 import { Canvas, CanvasSchema } from './schemas/canvas.schema';
 
 @Module({
@@ -17,13 +18,13 @@ import { Canvas, CanvasSchema } from './schemas/canvas.schema';
             model: 'Canvas',
             field: 'id',
           });
-          
+
           return CanvasSchema;
         },
       },
     ]),
   ],
-  controllers: [CanvasesController],
-  providers: [CanvasesService],
+  controllers: [CanvasController],
+  providers: [CanvasService],
 })
-export class CanvasesModule {}
+export class CanvasModule {}

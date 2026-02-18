@@ -1,12 +1,15 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { HttpStatus, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
 
+import { AppErrorName } from '@/common/constants/errors';
+import { AppException } from '@/common/exceptions';
+
 import { Canvas, CanvasDocument } from './schemas/canvas.schema';
-import { CreateCanvasDto } from './dto/create-canvas.dto';
+import { CreateCanvasDto } from './dto/canvas-create.dto';
 
 @Injectable()
-export class CanvasesService {
+export class CanvasService {
   constructor(
     @InjectModel(Canvas.name)
     private readonly canvasModel: Model<CanvasDocument>,
@@ -16,9 +19,9 @@ export class CanvasesService {
     const canvas = await this.canvasModel.findOne({ id }).exec();
 
     if (!canvas) {
-      throw new NotFoundException(`Canvas with ID ${id} not found`);
+      throw new AppException(AppErrorName.CANVAS_NOT_FOUND, HttpStatus.NOT_FOUND);
     }
-    
+
     return canvas;
   }
 
